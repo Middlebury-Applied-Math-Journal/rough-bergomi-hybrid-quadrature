@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\caption{Moment checks for simulated paths ($P = 10000$, $n = 1000$). Cholesky is exact, so its maximum relative error gives the Monte Carlo noise level.}
+\label{tab:relvar_error_alphas}
+\begin{tabular}{llrrr}
+\toprule
+$\alpha$ & Method & $|z_m|>2$ (\%) & max $|\mathrm{rel.\ err}|$ & $\times$ Cholesky \\
+\midrule
+$-0.45$ & BLP & 4.2 & 0.040 & 0.8 \\
+ & Riemann & 2.8 & 0.899 & 18.7 \\
+ & Cholesky & 4.3 & 0.048 & 1.0 \\
+\midrule
+$-0.25$ & BLP & 0.7 & 0.051 & 1.0 \\
+ & Riemann & 0.5 & 0.493 & 10.0 \\
+ & Cholesky & 0.7 & 0.049 & 1.0 \\
+\midrule
+$-0.05$ & BLP & 0.0 & 0.045 & 1.0 \\
+ & Riemann & 0.0 & 0.087 & 2.0 \\
+ & Cholesky & 0.0 & 0.044 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
