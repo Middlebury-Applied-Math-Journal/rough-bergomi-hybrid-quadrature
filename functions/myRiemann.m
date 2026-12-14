@@ -7,6 +7,9 @@ function [Ypaths_riemann] = myRiemann(n, T, dW, alpha)
 %   - T: total time (final time of observation)
 %   - dW: Brownian increments calculated from the myBLP.m
 %   - alpha: roughness parameter, requires values in (-0.5.0)
+% Outputs:
+%   - Ypaths_riemann: paths simulated for the Gaussian driver simulated
+%   using Riemann
 
 % Validate required inputs before constructing the Riemann approximation
 if nargin ~= 4
