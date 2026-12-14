@@ -14,3 +14,6 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 System Volume Information/
+
+# asv (airspeed velocity) benchmarks
+.asv/
