@@ -38,7 +38,7 @@ end
 if ~isnan(aB)
     plot(aB, tol, 'p', 'Color', 'r', 'MarkerFaceColor', 'r', 'MarkerSize', 12);
     text(aB, tol, sprintf('  $\\alpha = %.2f$', aB), 'Color', 'r', ...
-        'Interpreter', 'latex', 'FontSize', 16, 'VerticalAlignment', 'top');
+        'Interpreter', 'latex', 'FontSize', 24, 'VerticalAlignment', 'top');
 end
 hold off
 grid on
