@@ -6,36 +6,51 @@ dataDir   = fullfile(rootDir, 'experiment_data');
 figDir    = fullfile(rootDir, 'figures');
 if ~exist(figDir, 'dir'), mkdir(figDir); end
 
-% Load saved results (alphaVal, nSize, T, P, seed, error_BLP, error_Riemann)
+% Load saved results (alphaVal, PVal, error_BLP, error_Riemann, ...)
 load(fullfile(dataDir, 'MC_experiment.mat'));
-
 alphaVals = alphaVal;
 s = length(alphaVals);
 
-shade  = linspace(0.35, 1, s);   % dark to light for each alpha
+%% Palettes (dark to light for each alpha)
+hex2rgb_ = @(h) sscanf(h(2:end), '%2x%2x%2x', [1 3]) / 255;
+toRGB    = @(c) cell2mat(cellfun(hex2rgb_, c(:), 'UniformOutput', false));
+purples = toRGB({'#4B0F6B', '#9B4DCA', '#D7B0F2'});   % dark, mid, light
+blues   = toRGB({'#0A3D7A', '#1E88E5', '#9CCFF5'});   % dark, mid, light
+% Stretch to s colors in case there aren't exactly 3 alphas
+if s == 1
+    palB = purples(1,:);  palR = blues(1,:);
+else
+    palB = interp1(linspace(0,1,3), purples, linspace(0,1,s));
+    palR = interp1(linspace(0,1,3), blues,   linspace(0,1,s));
+end
+
+%% Plot
+tol = 0.1;
 labels = cell(2*s,1);
 hR = gobjects(s,1);
 hB = gobjects(s,1);
-
 fig = figure;
 hold on
 for i = 1:s
-    cR = [1, 1-shade(i), 1-shade(i)];   % shades of red
-    cB = [1-shade(i), 1-shade(i), 1];   % shades of blue
+    cR = palR(i,:);   % Riemann: blues
+    cB = palB(i,:);   % BLP: purples
     hR(i) = plot(PVal, error_Riemann(:,i), '--o', 'Color', cR, 'LineWidth', 1.5, 'MarkerFaceColor', cR);
     hB(i) = plot(PVal, error_BLP(:,i),     '-s',  'Color', cB, 'LineWidth', 1.5, 'MarkerFaceColor', cB);
     labels{i}   = sprintf('Riemann, $\\alpha = %.2f$', alphaVals(i));
     labels{s+i} = sprintf('BLP, $\\alpha = %.2f$',     alphaVals(i));
 end
+yline(tol, '-', 'Tolerance error', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.5, ...
+    'LabelHorizontalAlignment', 'left', 'Interpreter', 'latex', 'FontSize', 14);
 hold off
-set(gca, 'XScale', 'log', 'YScale', 'log', 'FontSize', 12)
+set(gca, 'XScale', 'log', 'YScale', 'log', 'FontSize', 16)
 grid on
 box on
-xlabel('Number of generated Monte Carlo Paths $P$', 'Interpreter', 'latex')
-ylabel('Covariance error ($\infty$-norm)', 'Interpreter', 'latex')
-title('Covariance error vs.\ grid size', 'Interpreter', 'latex')
-legend([hR; hB], labels, 'Location', 'eastoutside', 'Interpreter', 'latex', 'NumColumns', 2)
+xlabel('Number of generated Monte Carlo paths $P$', 'Interpreter', 'latex', 'FontSize', 24)
+ylabel('Covariance error (max-norm)', 'Interpreter', 'latex', 'FontSize', 24)
+title('Covariance error vs. number of paths', 'FontSize', 26, 'FontWeight', 'bold')
+legend([hR; hB], labels, 'Location', 'southwest', 'Interpreter', 'latex', ...
+    'NumColumns', 2, 'FontSize', 22)
 
-% Save figure
+%% Save figure
 exportgraphics(fig, fullfile(figDir, 'covError_vs_PVal.pdf'), 'ContentType', 'vector');
 exportgraphics(fig, fullfile(figDir, 'covError_vs_PVal.png'), 'Resolution', 300);
